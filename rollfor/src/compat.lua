@@ -62,7 +62,10 @@ end
 ---@param unit_type string
 ---@return string
 function M.UnitGUID( api, unit_type )
-  return api.UnitGUID( unit_type )
+  local guid = api.UnitGUID( unit_type )
+  -- 70334: a secret GUID cannot be compared or used as a table key.
+  if issecretvalue and issecretvalue( guid ) then return nil end
+  return guid
 end
 
 ---@param api table

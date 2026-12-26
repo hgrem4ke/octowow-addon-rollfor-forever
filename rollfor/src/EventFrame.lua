@@ -22,6 +22,9 @@ function M.new( api )
   end
 
   local function event_handler( event, arg1, arg2, arg3, arg4, arg5 )
+    -- 70334: chat text and sender names can be secret values, which cannot be compared or parsed.
+    if issecretvalue and string.find( event, "^CHAT_MSG" ) and (issecretvalue( arg1 ) or issecretvalue( arg2 )) then return end
+
     for event_name, handlers in pairs( event_handlers ) do
       if event_name == event then
         M.debug.add( event_name )

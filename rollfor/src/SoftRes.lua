@@ -77,7 +77,10 @@ function M.new( db )
       return nil
     end
 
-    data = LibStub( "LibDeflate" ):DecompressZlib( data ) ---@diagnostic disable-line: undefined-global
+    -- softres.it exports zlib-compressed JSON, RaidRes (Turtle WoW) exports plain JSON.
+    if not string.find( data, "^%s*{" ) then
+      data = LibStub( "LibDeflate" ):DecompressZlib( data ) ---@diagnostic disable-line: undefined-global
+    end
 
     if not data then
       m.pretty_print( "Couldn't decompress softres data!", m.colors.red )

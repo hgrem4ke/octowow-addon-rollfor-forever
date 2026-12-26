@@ -82,7 +82,8 @@ function M.new( loot_frame_skin, db, config )
 
         local name = m.api.UnitName( "target" )
 
-        if not name then
+        -- 70334: a secret name would also make the string width secret.
+        if (issecretvalue and issecretvalue( name )) or not name then
           frame:SetText( "Loot" )
         else
           frame:SetText( string.format( "%s%s Loot", name, m.possesive_case( name ) ) )

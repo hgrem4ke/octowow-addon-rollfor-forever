@@ -13,7 +13,7 @@ Target client: OctoWoW Forever (interface 16001).
 4. The item is awarded through master loot (or remembered for trading), and awards are recorded.
 
 ### Soft reserves
-Data exported from [softres.it](https://softres.it) is imported with `/sr`. Only players who reserved an item then roll for it, and the addon checks who has not reserved yet.
+Data exported from [softres.it](https://softres.it) or RaidRes is imported with `/sr`. Only players who reserved an item then roll for it, and the addon checks who has not reserved yet.
 
 ### Automation
 Options include auto-loot, auto raid-roll, round-robin distribution, automatic master loot, group loot handling, a master loot warning and resistance bonus rolls.

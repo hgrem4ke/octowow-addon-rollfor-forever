@@ -306,10 +306,17 @@ function M.fetch_item_link( item_id )
   local id = tonumber( item_id )
   if not id or id == 0 then return end
 
-  local name, details = M.api.GetItemInfo( tonumber( item_id ) )
+  -- C_Item returns a real link; the legacy global can return a bare "item:..." string here.
+  local info = M.api.C_Item and M.api.C_Item.GetItemInfo or M.api.GetItemInfo
+  local name, details, quality = info( id )
 
   if not name or not details then
     return
+  end
+
+  if not string.find( details, "|H" ) then
+    local color = M.api.ITEM_QUALITY_COLORS and M.api.ITEM_QUALITY_COLORS[ quality or 1 ]
+    details = string.format( "%s|H%s|h[%s]|h|r", color and color.hex or "|cffffffff", details, name )
   end
 
   return details
@@ -839,6 +846,8 @@ function M.roll_type_tier( roll_type )
 end
 
 function M.possesive_case( player_name )
+  -- 70334: a secret name cannot be inspected.
+  if issecretvalue and issecretvalue( player_name ) then return "'s" end
   local last_letter = string.sub( player_name, -1 )
   return last_letter == "s" and "'" or "'s"
 end

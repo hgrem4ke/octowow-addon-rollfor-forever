@@ -302,6 +302,11 @@ function M.new( loot_list, chat, softres, winner_tracker, player_info, auto_loot
     end
 
     local source_guid, items, announcements = M.process_dropped_items( loot_list, softres, auto_loot, auto_round_robin, config )
+    -- Without a readable GUID, tell corpses apart by what they dropped.
+    if source_guid == "unknown" then
+      for _, item in ipairs( items ) do source_guid = source_guid .. ":" .. tostring( item.id ) end
+    end
+
     local was_announced = announced_source_ids[ source_guid ]
     if was_announced then return end
 
@@ -309,6 +314,7 @@ function M.new( loot_list, chat, softres, winner_tracker, player_info, auto_loot
     local item_count = getn( items )
 
     local target = m.api.UnitName( "target" )
+    if issecretvalue and issecretvalue( target ) then target = nil end
     local target_msg = target and not m.api.UnitIsFriend( "player", "target" ) and string.format( "%s dropped ", target ) or ""
 
     if item_count > 0 then

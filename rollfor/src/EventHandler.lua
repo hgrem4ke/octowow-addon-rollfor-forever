@@ -32,6 +32,9 @@ function M.handle_events( main )
 
     if not init then return end
 
+    -- 70334: chat text and sender names can be secret values, which cannot be compared or parsed.
+    if issecretvalue and (issecretvalue( arg1 ) or issecretvalue( arg2 )) then return end
+
     if event == "GROUP_ROSTER_UPDATE" or event == "PARTY_MEMBERS_CHANGED" then
       main.version_broadcast.on_group_changed()
       main.on_group_changed()
